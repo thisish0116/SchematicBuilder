@@ -1,0 +1,93 @@
+# 메시지는 MiniMessage 형식입니다. https://docs.advntr.dev/minimessage/format.html
+
+voucher:
+  # /sb setitem 으로 손에 든 아이템을 설치권 모양으로 지정하면 이 값보다 우선합니다.
+  material: PAPER
+  # <name> = /sb setname 으로 정한 표시 이름 (없으면 스키매틱 ID), <schematic> = 스키매틱 ID
+  name: "<gold><bold>건물 설치권</bold> <gray>- <white><name>"
+  lore:
+    - "<yellow>우클릭</yellow> <gray>: 바라보는 곳으로 위치 지정"
+    - "<yellow>좌클릭</yellow> <gray>: 시계 방향 90° 회전"
+    - "<yellow>웅크리기 + 우클릭</yellow> <gray>: 설치"
+
+preview:
+  # 우클릭으로 위치를 지정할 수 있는 최대 거리
+  max-distance: 12
+  update-interval-ticks: 2
+  # 외곽 블록 수가 이 값을 넘으면 블록 대신 경계 상자 테두리만 표시
+  max-entities: 3000
+  outline-block: WHITE_STAINED_GLASS
+  valid-color: "#55FF55"
+  invalid-color: "#FF5555"
+
+placement:
+  cooldown-seconds: 3
+  undo-seconds: 60
+  # true면 아래 목록의 블록(잔디·꽃·눈 등)은 겹쳐도 설치 허용 (덮어씀)
+  allow-replaceable: true
+  # 머티리얼 이름 또는 #블록태그
+  replaceable-blocks:
+    - SHORT_GRASS
+    - TALL_GRASS
+    - FERN
+    - LARGE_FERN
+    - DEAD_BUSH
+    - SNOW
+    - "#minecraft:small_flowers"
+    - "#minecraft:tall_flowers"
+
+materials:
+  # true면 설치할 때 건물을 이루는 블록 아이템을 인벤토리에서 소모합니다. (/sb undo 시 반환)
+  # 이름·인챈트가 붙은 아이템은 재료로 쓰이지 않습니다.
+  # schematicbuilder.bypass.materials 권한이 있으면 면제됩니다.
+  required: false
+  # 재료 계산에서 제외할 블록 (예: DIRT)
+  exclude: []
+
+messages:
+  prefix: "<dark_gray>[<gold>SB</gold>]</dark_gray> "
+  usage: "<gray>/sb list · /sb info <스키매틱> · /sb undo"
+  usage-admin: "<gray>/sb give <플레이어> <스키매틱> [수량] · /sb save <이름> · /sb setitem [스키매틱] · /sb setname <스키매틱> [이름] · /sb reload"
+  no-permission: "<red>권한이 없습니다."
+  player-only: "<red>플레이어만 사용할 수 있습니다."
+  player-not-found: "<red>플레이어를 찾을 수 없습니다."
+  unknown-schematic: "<red>스키매틱 '<schematic>'을(를) 찾을 수 없습니다."
+  invalid-amount: "<red>수량이 올바르지 않습니다."
+  invalid-name: "<red>이름은 영문/숫자/_/- 1~32자만 가능합니다."
+  given: "<green><player>에게 <white><name></white> 설치권 <amount>개를 지급했습니다."
+  saved: "<green>스키매틱 <white><schematic></white> 저장 완료 (<blocks>블록)."
+  no-selection: "<red>WorldEdit 선택 영역 또는 클립보드가 없습니다."
+  save-failed: "<red>저장 실패: <error>"
+  reloaded: "<green>리로드 완료. 스키매틱 <count>개 로드됨."
+  default-target: "모든 설치권(기본값)"
+  item-set: "<green><target>의 아이템을 손에 든 아이템으로 지정했습니다. <gray>(이후 지급분부터 적용)"
+  item-reset: "<green><target>의 아이템을 기본값으로 되돌렸습니다."
+  name-set: "<green><schematic>의 표시 이름을 <white><name></white>(으)로 지정했습니다."
+  name-reset: "<green><schematic>의 표시 이름을 초기화했습니다."
+  list-header: "<gold>설치권 목록</gold> <gray>(<count>개) — 클릭하면 상세 정보"
+  list-entry: "<gray> • <white><name></white> <dark_gray>(<schematic>)</dark_gray> <gray><size> · <blocks>블록"
+  list-hover: "<yellow>클릭해서 상세 정보 보기"
+  list-empty: "<gray>등록된 스키매틱이 없습니다."
+  info-header: "<gold><name></gold> <dark_gray>(<schematic>)"
+  info-size: "<gray> 크기 <white><size></white> · 블록 <white><blocks></white>개"
+  info-materials: "<gray> 필요 재료: <white><items>"
+  info-no-materials: "<gray> 재료 없이 설치권만으로 설치됩니다."
+  materials-more: " <gray>외 <count>종"
+  hint-set-position: "<yellow>우클릭</yellow><gray>으로 설치할 위치를 지정하세요 (최대 <distance>블록)"
+  hint-valid: "<green>✔ 설치 가능</green> <gray>| <white><name></white> <rotation>° | 우클릭 이동 · 좌클릭 회전 · 웅크리기+우클릭 설치"
+  no-target: "<red>바라보는 블록이 없습니다 (최대 <distance>블록)"
+  need-position: "<red>먼저 우클릭으로 설치 위치를 지정하세요."
+  schematic-missing: "<red>이 설치권의 스키매틱 '<schematic>'이(가) 서버에 없습니다."
+  reason-outside-region: "<red>✘ 내 소유 영역을 벗어납니다"
+  reason-overlap: "<red>✘ 기존 블록과 겹칩니다 <gray>(<x>, <y>, <z>)"
+  reason-world-height: "<red>✘ 월드 높이 제한을 벗어납니다"
+  reason-no-regions: "<red>✘ 이 월드에서는 영역 보호가 비활성화되어 있습니다"
+  reason-materials: "<red>✘ 재료 부족: <white><items>"
+  cooldown: "<red>잠시 후 다시 시도하세요. (<seconds>초)"
+  busy: "<red>이전 작업이 아직 처리 중입니다."
+  placed: "<green><name> 건물을 설치했습니다. <gray>(<seconds>초 안에 /sb undo 로 되돌리기 가능)"
+  place-failed: "<red>설치 중 오류가 발생해 설치권과 재료를 돌려드렸습니다."
+  undo-none: "<red>되돌릴 설치 기록이 없습니다."
+  undo-expired: "<red>되돌리기 가능 시간이 지났습니다."
+  undo-done: "<green>설치를 되돌리고 설치권(과 재료)을 반환했습니다."
+  undo-failed: "<red>되돌리기 중 오류가 발생했습니다."

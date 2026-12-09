@@ -1,0 +1,26 @@
+name: SchematicBuilder
+version: '${version}'
+main: dev.schematicbuilder.SchematicBuilderPlugin
+api-version: '1.21.4'
+description: 스키매틱 기반 건물 설치권
+depend: [FastAsyncWorldEdit, WorldGuard]
+
+commands:
+  sb:
+    description: SchematicBuilder 명령어
+    usage: /sb <list|info|undo|give|save|setitem|setname|reload>
+    aliases: [schematicbuilder]
+
+permissions:
+  schematicbuilder.admin:
+    description: give / save / setitem / setname / reload
+    default: op
+  schematicbuilder.use:
+    description: 설치권 사용, /sb list, /sb info, /sb undo
+    default: true
+  schematicbuilder.bypass.region:
+    description: WorldGuard 소유권 검사 무시
+    default: op
+  schematicbuilder.bypass.materials:
+    description: 재료 소모 면제 (materials.required 가 true 일 때)
+    default: false
