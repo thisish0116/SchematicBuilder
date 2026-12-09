@@ -1,4 +1,4 @@
-package dev.schematicbuilder;
+package io.github.thisish0116.schematicbuilder;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;

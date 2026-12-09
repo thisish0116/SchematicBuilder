@@ -87,3 +87,7 @@
 ./gradlew build
 # → build/libs/SchematicBuilder-<version>.jar
 ```
+
+## 라이선스
+
+[MIT License](LICENSE) — 상업적 이용, 수정, 재배포를 포함해 자유롭게 사용할 수 있습니다. 저작권 표시와 라이선스 문구만 함께 남겨 주세요.

@@ -2,7 +2,7 @@ plugins {
     java
 }
 
-group = "dev.schematicbuilder"
+group = "io.github.thisish0116"
 version = "1.0.0"
 
 repositories {

@@ -1,4 +1,4 @@
-package dev.schematicbuilder;
+package io.github.thisish0116.schematicbuilder;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;

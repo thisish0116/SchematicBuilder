@@ -1,6 +1,6 @@
 name: SchematicBuilder
 version: '${version}'
-main: dev.schematicbuilder.SchematicBuilderPlugin
+main: io.github.thisish0116.schematicbuilder.SchematicBuilderPlugin
 api-version: '1.21.4'
 description: 스키매틱 기반 건물 설치권
 depend: [FastAsyncWorldEdit, WorldGuard]

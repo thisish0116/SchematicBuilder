@@ -1,4 +1,4 @@
-package dev.schematicbuilder;
+package io.github.thisish0116.schematicbuilder;
 
 import com.sk89q.worldedit.EmptyClipboardException;
 import net.kyori.adventure.text.event.ClickEvent;
