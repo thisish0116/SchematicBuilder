@@ -11,6 +11,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,12 +20,12 @@ import java.util.Locale;
 import java.util.logging.Level;
 import java.util.regex.Pattern;
 
-/** /sb give|save|reload|undo|list|info|setitem|setname */
+/** /sb give|save|reload|undo|list|info|setitem|setmodel|setname */
 public final class CommandHandler implements TabExecutor {
     /** 파일명으로 쓰이므로 경로 문자(/ \ ..) 차단. */
     private static final Pattern NAME = Pattern.compile("[A-Za-z0-9_-]{1,32}");
     private static final int MAX_AMOUNT = 2304;
-    private static final List<String> ADMIN_SUBS = List.of("give", "save", "reload", "setitem", "setname");
+    private static final List<String> ADMIN_SUBS = List.of("give", "save", "reload", "setitem", "setmodel", "setname");
     private static final List<String> USER_SUBS = List.of("undo", "list", "info");
 
     private final SchematicBuilderPlugin plugin;
@@ -43,6 +44,7 @@ public final class CommandHandler implements TabExecutor {
                 if (admin(sender)) plugin.reloadAll(sender);
             }
             case "setitem" -> setItem(sender, args);
+            case "setmodel" -> setModel(sender);
             case "setname" -> setName(sender, args);
             case "undo" -> {
                 if (!(sender instanceof Player p)) plugin.send(sender, "player-only");
@@ -135,6 +137,36 @@ public final class CommandHandler implements TabExecutor {
                 ? Placeholder.component("target", plugin.message("default-target"))
                 : Placeholder.component("target", plugin.vouchers().displayName(id));
         plugin.send(p, reset ? "item-reset" : "item-set", target);
+    }
+
+    /**
+     * /sb setmodel : 손에 든 아이템의 재질·item_model·custom_model_data 만 config 에 저장.
+     * 다른 플러그인의 태그는 복사하지 않음. 기본 setitem 템플릿은 config 를 가리므로 함께 해제.
+     */
+    private void setModel(CommandSender sender) {
+        if (!admin(sender)) return;
+        if (!(sender instanceof Player p)) {
+            plugin.send(sender, "player-only");
+            return;
+        }
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (hand.getType().isAir()) {
+            plugin.send(p, "need-hand");
+            return;
+        }
+        ItemMeta meta = hand.getItemMeta();
+        String model = meta.hasItemModel() ? meta.getItemModel().asString() : "";
+        int cmd = meta.hasCustomModelData() ? meta.getCustomModelData() : 0;
+        var c = plugin.getConfig();
+        c.set("voucher.material", hand.getType().name());
+        c.set("voucher.item-model", model);
+        c.set("voucher.custom-model-data", cmd);
+        plugin.saveConfig();
+        plugin.vouchers().setTemplate(null, null);
+        plugin.send(p, "model-set",
+                Placeholder.unparsed("material", hand.getType().name()),
+                Placeholder.unparsed("model", model.isEmpty() ? "-" : model),
+                Placeholder.unparsed("cmd", String.valueOf(cmd)));
     }
 
     /** /sb setname <스키매틱> [이름...] : MiniMessage 표시 이름. 이름 생략 시 초기화. */

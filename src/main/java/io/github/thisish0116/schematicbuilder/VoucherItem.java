@@ -98,6 +98,13 @@ public final class VoucherItem {
         } else {
             Material m = Material.matchMaterial(c.getString("voucher.material", "PAPER"));
             item = new ItemStack(m == null || !m.isItem() || m.isAir() ? Material.PAPER : m);
+            String modelStr = c.getString("voucher.item-model", "");
+            NamespacedKey model = modelStr.isBlank() ? null : NamespacedKey.fromString(modelStr.toLowerCase(java.util.Locale.ROOT));
+            int cmd = c.getInt("voucher.custom-model-data", 0);
+            item.editMeta(meta -> {
+                if (model != null) meta.setItemModel(model);
+                if (cmd != 0) meta.setCustomModelData(cmd);
+            });
         }
         item.setAmount(amount);
         TagResolver ph = TagResolver.resolver(

@@ -40,6 +40,7 @@
 | `/sb give <플레이어> <스키매틱> [수량]` | 설치권 지급 | `schematicbuilder.admin` |
 | `/sb save <이름>` | WorldEdit 선택 영역(없으면 클립보드)을 `.schem`으로 저장 | `schematicbuilder.admin` |
 | `/sb setitem [스키매틱]` | 손에 든 아이템을 설치권 모양으로 지정. 스키매틱을 생략하면 기본값, 빈손이면 초기화 | `schematicbuilder.admin` |
+| `/sb setmodel` | 손에 든 아이템의 재질·`item_model`·`custom_model_data`만 config에 저장 (커스텀 모델 아이템용) | `schematicbuilder.admin` |
 | `/sb setname <스키매틱> [이름]` | 표시 이름 지정(MiniMessage). 이름을 생략하면 초기화 | `schematicbuilder.admin` |
 | `/sb reload` | config, vouchers.yml, 스키매틱 다시 불러오기 | `schematicbuilder.admin` |
 
@@ -68,12 +69,15 @@
 
 `config.yml`에서 바꿀 수 있는 항목:
 
+- `voucher.material`, `voucher.item-model`, `voucher.custom-model-data`: 설치권 기본 모양. 리소스팩 모델을 쓰려면 직접 적거나 `/sb setmodel`로 손에 든 아이템에서 가져옵니다
 - `preview.*`: 지정 거리, 최대 미리보기 엔티티 수(넘으면 테두리만 표시), 발광 색
 - `placement.*`: 쿨타임, 되돌리기 시간, 겹쳐도 되는 블록 목록(머티리얼 이름 또는 `#블록태그`)
 - `materials.required`: 재료 소모 여부, `materials.exclude`: 재료 계산에서 뺄 블록
 - `messages.*`: 모든 메시지 ([MiniMessage](https://docs.advntr.dev/minimessage/format.html))
 
-설치권 모양과 이름은 `vouchers.yml`에 저장됩니다.
+`/sb setitem`으로 지정한 모양과 `/sb setname`으로 정한 이름은 `vouchers.yml`에 저장되며, `setitem` 모양이 config 값보다 우선합니다.
+
+ItemsAdder 같은 플러그인의 아이템은 `/sb setitem`으로 통째로 복사하면 그 플러그인의 태그까지 따라옵니다. 모델만 쓰려면 `/sb setmodel`을 쓰세요.
 
 ## 알려진 제한
 
