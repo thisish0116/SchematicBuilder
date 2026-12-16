@@ -157,24 +157,52 @@ public final class SchematicManager {
         throw new IOException("쓰기 가능한 .schem 포맷이 없습니다");
     }
 
+    /**
+     * 미리보기용 외곽 블록 = 바깥 공기와 맞닿은 블록.
+     * 바운딩 박스를 1칸 넓혀 가장자리부터 공기(와 횃불·꽃 같은 비고체 블록)를 따라 채워 나가므로,
+     * 창문·문으로 막힌 실내 벽과 바닥, 건물 밑면은 제외된다.
+     */
+    // ponytail: 박스 부피만큼 배열 2개를 잡음. 수천만 블록짜리 스키매틱을 쓴다면 비트셋으로 바꿀 것
     private static Schematic analyze(String id, Clipboard cb) {
-        Region region = cb.getRegion();
         BlockVector3 o = cb.getOrigin();
-        BlockVector3 min = region.getMinimumPoint(), max = region.getMaximumPoint();
-        IntStream.Builder solid = IntStream.builder(), surface = IntStream.builder();
-        List<BlockState> states = new ArrayList<>();
-        Map<BlockType, Boolean> occluding = new HashMap<>();
+        BlockVector3 min = cb.getRegion().getMinimumPoint(), max = cb.getRegion().getMaximumPoint();
+        int pw = max.x() - min.x() + 3, ph = max.y() - min.y() + 3, pl = max.z() - min.z() + 3;
+        int n = pw * ph * pl;
+        BlockState[] cells = new BlockState[n];          // null = 공기 또는 박스 밖 여백
+        boolean[] passable = new boolean[n];
+        Map<BlockType, Boolean> solidType = new HashMap<>();
         Map<BlockState, Integer> stateCounts = new HashMap<>();
+        IntStream.Builder solid = IntStream.builder();
 
-        for (BlockVector3 p : region) {
-            BlockState state = cb.getBlock(p);
-            if (state.getBlockType().getMaterial().isAir()) continue;
-            int x = p.x() - o.x(), y = p.y() - o.y(), z = p.z() - o.z();
-            solid.add(x).add(y).add(z);
+        for (int z = 1; z < pl - 1; z++) for (int y = 1; y < ph - 1; y++) for (int x = 1; x < pw - 1; x++) {
+            int i = x + pw * (y + ph * z);
+            BlockState state = cb.getBlock(BlockVector3.at(min.x() + x - 1, min.y() + y - 1, min.z() + z - 1));
+            if (state.getBlockType().getMaterial().isAir()) {
+                passable[i] = true;
+                continue;
+            }
+            cells[i] = state;
+            passable[i] = !solidType.computeIfAbsent(state.getBlockType(), t -> {
+                Material m = BukkitAdapter.adapt(t);
+                return m != null && m.isSolid();
+            });
+            solid.add(min.x() + x - 1 - o.x()).add(min.y() + y - 1 - o.y()).add(min.z() + z - 1 - o.z());
             stateCounts.merge(state, 1, Integer::sum);
-            if (exposed(cb, region, p, occluding)) {
-                surface.add(x).add(y).add(z);
-                states.add(state);
+        }
+
+        boolean[] outside = Shell.outside(pw, ph, pl, passable);
+
+        IntStream.Builder surface = IntStream.builder();
+        List<BlockState> states = new ArrayList<>();
+        for (int z = 1; z < pl - 1; z++) for (int y = 1; y < ph - 1; y++) for (int x = 1; x < pw - 1; x++) {
+            int i = x + pw * (y + ph * z);
+            if (cells[i] == null) continue;
+            for (int[] d : NEIGHBORS) {
+                if (outside[(x + d[0]) + pw * ((y + d[1]) + ph * (z + d[2]))]) {
+                    surface.add(min.x() + x - 1 - o.x()).add(min.y() + y - 1 - o.y()).add(min.z() + z - 1 - o.z());
+                    states.add(cells[i]);
+                    break;
+                }
             }
         }
         return new Schematic(id, cb,
@@ -207,18 +235,5 @@ public final class SchematicManager {
                 && !(data instanceof Stairs) && !(data instanceof TrapDoor)) return 0;
         if (data instanceof Slab slab && slab.getType() == Slab.Type.DOUBLE) return 2;
         return 1;
-    }
-
-    private static boolean exposed(Clipboard cb, Region region, BlockVector3 p, Map<BlockType, Boolean> occluding) {
-        for (int[] d : NEIGHBORS) {
-            BlockVector3 n = p.add(d[0], d[1], d[2]);
-            if (!region.contains(n)) return true;
-            boolean solid = occluding.computeIfAbsent(cb.getBlock(n).getBlockType(), t -> {
-                Material m = BukkitAdapter.adapt(t);
-                return m != null && m.isOccluding();
-            });
-            if (!solid) return true;
-        }
-        return false;
     }
 }

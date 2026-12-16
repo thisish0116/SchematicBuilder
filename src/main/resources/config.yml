@@ -19,7 +19,7 @@ preview:
   # 우클릭으로 위치를 지정할 수 있는 최대 거리
   max-distance: 12
   update-interval-ticks: 2
-  # 외곽 블록 수가 이 값을 넘으면 블록 대신 경계 상자 테두리만 표시
+  # 바깥에서 보이는 블록 수가 이 값을 넘으면 블록 대신 경계 상자 테두리만 표시 (/sb info 로 확인)
   max-entities: 3000
   outline-block: WHITE_STAINED_GLASS
   valid-color: "#55FF55"
@@ -76,11 +76,12 @@ messages:
   list-hover: "<yellow>클릭해서 상세 정보 보기"
   list-empty: "<gray>등록된 스키매틱이 없습니다."
   info-header: "<gold><name></gold> <dark_gray>(<schematic>)"
-  info-size: "<gray> 크기 <white><size></white> · 블록 <white><blocks></white>개"
+  info-size: "<gray> 크기 <white><size></white> · 블록 <white><blocks></white>개 · 미리보기 <white><preview></white>/<max>개"
   info-materials: "<gray> 필요 재료: <white><items>"
   info-no-materials: "<gray> 재료 없이 설치권만으로 설치됩니다."
   materials-more: " <gray>외 <count>종"
   hint-set-position: "<yellow>우클릭</yellow><gray>으로 설치할 위치를 지정하세요 (최대 <distance>블록)"
+  preview-outline-only: "<yellow>외곽 블록이 <count>개라 테두리만 표시합니다. <gray>(preview.max-entities: <max>)"
   hint-valid: "<green>✔ 설치 가능</green> <gray>| <white><name></white> <rotation>° | 우클릭 이동 · 좌클릭 회전 · 웅크리기+우클릭 설치"
   no-target: "<red>바라보는 블록이 없습니다 (최대 <distance>블록)"
   need-position: "<red>먼저 우클릭으로 설치 위치를 지정하세요."

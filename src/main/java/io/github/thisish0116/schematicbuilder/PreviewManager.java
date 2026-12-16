@@ -213,6 +213,8 @@ public final class PreviewManager {
             }
         } else {
             // 너무 큰 건물은 바운딩 박스 12개 모서리만 표시
+            flash(p, s, "preview-outline-only", Placeholder.unparsed("count", String.valueOf(states.length)),
+                    Placeholder.unparsed("max", String.valueOf(maxEntities)));
             int[] mn = pl.relMin(), mx = pl.relMax();
             float[] size = {mx[0] - mn[0] + 1, mx[1] - mn[1] + 1, mx[2] - mn[2] + 1};
             for (int axis = 0; axis < 3; axis++) {

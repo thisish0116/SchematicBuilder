@@ -218,7 +218,9 @@ public final class CommandHandler implements TabExecutor {
         plugin.send(sender, "info-header", Placeholder.component("name", plugin.vouchers().displayName(id)),
                 Placeholder.unparsed("schematic", id));
         sender.sendMessage(plugin.message("info-size", Placeholder.unparsed("size", s.sizeText()),
-                Placeholder.unparsed("blocks", String.valueOf(s.solidCount()))));
+                Placeholder.unparsed("blocks", String.valueOf(s.solidCount())),
+                Placeholder.unparsed("preview", String.valueOf(s.surfaceStates().length)),
+                Placeholder.unparsed("max", String.valueOf(plugin.getConfig().getInt("preview.max-entities", 3000)))));
         MaterialCost cost = plugin.materials();
         if (cost.enabled()) {
             sender.sendMessage(plugin.message("info-materials",
